@@ -1,0 +1,6 @@
+{
+  "name": "PicklePro - Hệ Thống Đặt Sân & Quản Lý Pickleball",
+  "description": "Website quản lý kinh doanh dịch vụ cho thuê sân PicklePro pickleball: đặt lịch trực quan, thẻ VIP tuần/tháng, thanh toán trực tuyến & tại sân, quản trị viên toàn diện.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

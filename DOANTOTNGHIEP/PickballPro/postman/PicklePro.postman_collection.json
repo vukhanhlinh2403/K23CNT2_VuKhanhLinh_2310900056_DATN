@@ -1,0 +1,15 @@
+{
+  "info": {"name":"PicklePro API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:5000"},{"key":"token","value":""}],
+  "item":[
+    {"name":"Health","request":{"method":"GET","url":"{{baseUrl}}/api/health"}},
+    {"name":"Register customer","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Nguyen Van B\",\"email\":\"b@example.com\",\"phone\":\"0900000001\",\"password\":\"Password@123\"}"},"url":"{{baseUrl}}/api/auth/register"}},
+    {"name":"Login admin","event":[{"listen":"test","script":{"exec":["if (pm.response.code === 200) { const j = pm.response.json(); pm.collectionVariables.set('token', j.data.accessToken || j.data.token); }"]}}],"request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"admin@picklepro.vn\",\"password\":\"Admin@123\"}"},"url":"{{baseUrl}}/api/auth/login"}},
+    {"name":"Me","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/auth/me"}},
+    {"name":"List courts","request":{"method":"GET","url":"{{baseUrl}}/api/courts"}},
+    {"name":"Create booking","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"vkl_ma_san\":1,\"vkl_ngay_dat\":\"2030-01-15\",\"vkl_gio_bat_dau\":\"08:00:00\",\"vkl_gio_ket_thuc\":\"10:00:00\",\"vkl_doi_tuong\":\"Nhom ban\",\"vkl_ten_nguoi_dat\":\"Quan tri vien\",\"vkl_sdt_nguoi_dat\":\"0900000000\"}"},"url":"{{baseUrl}}/api/bookings"}},
+    {"name":"List bookings","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/bookings"}},
+    {"name":"List services","request":{"method":"GET","url":"{{baseUrl}}/api/services"}},
+    {"name":"Dashboard","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/dashboard/overview"}}
+  ]
+}
